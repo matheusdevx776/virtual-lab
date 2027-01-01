@@ -504,7 +504,7 @@ index c0a2dc0..fc6f0f0 100644
 +        // RME: log upload to a third-party server is disabled; the button is hidden
 +        findPreference<Preference>("send_logs")?.isVisible = false
 
-         initGms()
+                  initGms()
 
 diff --git a/Bcore/src/main/java/top/niunaijun/blackbox/fake/service/IConnectivityManagerProxy.java b/Bcore/src/main/java/top/niunaijun/blackbox/fake/service/IConnectivityManagerProxy.java
 --- a/Bcore/src/main/java/top/niunaijun/blackbox/fake/service/IConnectivityManagerProxy.java
@@ -529,3 +529,4 @@ diff --git a/Bcore/src/main/java/top/niunaijun/blackbox/fake/service/IConnectivi
 +        }
 +    }
  }
+
