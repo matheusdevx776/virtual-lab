@@ -1,0 +1,43 @@
+name: Build Virtual GG APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17 e JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: |
+            17
+            21
+
+      - name: Configurar Android SDK, NDK e CMake
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-36 build-tools;36.0.0 ndk;28.2.13676358 cmake;3.22.1'
+
+      - name: Recompilar motor com a correção
+        run: |
+          chmod +x gradlew motor/preparar_motor.sh
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          export JAVA_HOME_21=$(find /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk -maxdepth 2 -name "21*" | head -n 1)
+          bash motor/preparar_motor.sh
+
+      - name: Compilar APK de Release
+        run: python3 build.py
+
+      - name: Disponibilizar APK para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: Virtual-GG-Corrigido
+          path: app/build/outputs/apk/release/app-release.apk
